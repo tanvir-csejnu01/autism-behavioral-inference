@@ -1,0 +1,25 @@
+key,video_id,dataset,split,split_group,prompt,fps,run,model,media_resolution,temperature,time_offset_s,clip_duration_s,raw_output,error,latency_s,prompt_tokens,output_tokens,prompt_sha,run_at
+STIM_0016|general|fps2|run1|gemini-3.6-flash|MEDIA_RESOLUTION_MEDIUM,STIM_0016,StimASD,development,3D8Y0wM-fkU,general,2,1,gemini-3.6-flash,MEDIA_RESOLUTION_MEDIUM,0.0,33.0,1.0,"Here is the description of the observable body movements from the video:
+
+- 00:33.000 - 00:34.000: A woman stands next to a seated person who raises their hands up to their head.",,28.57,236,54,bc8e324b3c,2026-11-22T06:20:07.941277+00:00
+STIM_0016|structured|fps2|run1|gemini-3.6-flash|MEDIA_RESOLUTION_MEDIUM,STIM_0016,StimASD,development,3D8Y0wM-fkU,structured,2,1,gemini-3.6-flash,MEDIA_RESOLUTION_MEDIUM,0.0,33.0,1.0,"{""events"":[{""label"":""beating_oneself"",""description"":""The individual repeatedly hits their head with their hand."",""start_s"":33.0,""end_s"":34.0,""bodypart"":""head"",""confidence"":0.9}],""broad_category"":""repetitive_behaviors""}",,16.67,429,64,55b5217d8c,2026-11-22T06:20:28.619114+00:00
+STIM_0044|general|fps2|run1|gemini-3.6-flash|MEDIA_RESOLUTION_MEDIUM,STIM_0044,StimASD,development,oA5fpc4L2OU,general,2,1,gemini-3.6-flash,MEDIA_RESOLUTION_MEDIUM,0.0,37.0,2.0,Below is a list of events with their corresponding timestamps and descriptions. - 00:37.000 - 00:38.500: A person walks barefoot on the balls of their feet on a moving treadmill belt.,,35.05,398,52,bc8e324b3c,2026-11-22T06:21:07.671632+00:00
+STIM_0044|structured|fps2|run1|gemini-3.6-flash|MEDIA_RESOLUTION_MEDIUM,STIM_0044,StimASD,development,oA5fpc4L2OU,structured,2,1,gemini-3.6-flash,MEDIA_RESOLUTION_MEDIUM,0.0,37.0,2.0,"{""events"":[{""label"":""toe_walking"",""description"":""The person walks on their toes on a treadmill, keeping their heels elevated."",""start_s"":37,""end_s"":38.5,""bodypart"":""feet"",""confidence"":0.95}],""broad_category"":""repetitive_behaviors""}",,13.01,591,66,55b5217d8c,2026-11-22T06:21:24.688288+00:00
+STIM_0146|general|fps2|run1|gemini-3.6-flash|MEDIA_RESOLUTION_MEDIUM,STIM_0146,StimASD,development,TMaCC-pdpmE,general,2,1,gemini-3.6-flash,MEDIA_RESOLUTION_MEDIUM,0.0,116.0,2.0,- 01:56.000 - 01:57.500: The child runs forward across the wooden deck.,,14.05,398,32,bc8e324b3c,2026-11-22T06:21:42.743899+00:00
+STIM_0146|structured|fps2|run1|gemini-3.6-flash|MEDIA_RESOLUTION_MEDIUM,STIM_0146,StimASD,development,TMaCC-pdpmE,structured,2,1,gemini-3.6-flash,MEDIA_RESOLUTION_MEDIUM,0.0,116.0,2.0,"{""events"":[{""label"":""arm_flapping"",""description"":""The child raises both arms and flaps them up and down while moving across the deck."",""start_s"":116.0,""end_s"":117.5,""bodypart"":""arms"",""confidence"":0.9}],""broad_category"":""repetitive_behaviors""}",,18.3,591,72,55b5217d8c,2026-11-22T06:22:05.054654+00:00
+STIM_0139|general|fps2|run1|gemini-3.6-flash|MEDIA_RESOLUTION_MEDIUM,STIM_0139,StimASD,development,4ALy6I1J1uo,general,2,1,gemini-3.6-flash,MEDIA_RESOLUTION_MEDIUM,0.0,84.0,2.0,- 01:24.000 - 01:25.500: The boy sits on the sofa looking down at a tablet on his lap while moving his hands and fingers in the air.,,27.95,398,47,bc8e324b3c,2026-11-22T06:22:37.016179+00:00
+STIM_0139|structured|fps2|run1|gemini-3.6-flash|MEDIA_RESOLUTION_MEDIUM,STIM_0139,StimASD,development,4ALy6I1J1uo,structured,2,1,gemini-3.6-flash,MEDIA_RESOLUTION_MEDIUM,0.0,84.0,2.0,"{
+  ""events"": [
+    {
+      ""label"": ""finger_flicking"",
+      ""description"": ""The boy rapidly wiggles and flicks his fingers in front of his chest while sitting on the couch."",
+      ""start_s"": 84,
+      ""end_s"": 85.5,
+      ""bodypart"": ""fingers"",
+      ""confidence"": 0.9
+    }
+  ],
+  ""broad_category"": ""repetitive_behaviors""
+}",,31.38,591,112,55b5217d8c,2026-11-22T06:23:12.407210+00:00
+STIM_0389|general|fps2|run1|gemini-3.6-flash|MEDIA_RESOLUTION_MEDIUM,STIM_0389,StimASD,development,YH7L_9a3tQU,general,2,1,gemini-3.6-flash,MEDIA_RESOLUTION_MEDIUM,0.0,11.0,2.0,- 00:11.000 - 00:12.500: The child squints their eyes and opens their mouth wide.,,23.85,398,35,bc8e324b3c,2026-11-22T06:23:40.261036+00:00
+STIM_0389|structured|fps2|run1|gemini-3.6-flash|MEDIA_RESOLUTION_MEDIUM,STIM_0389,StimASD,development,YH7L_9a3tQU,structured,2,1,gemini-3.6-flash,MEDIA_RESOLUTION_MEDIUM,0.0,11.0,2.0,"{""events"":[{""label"":""arm_flapping"",""description"":""The child repeatedly moves their bent arms up and down at their sides."",""start_s"":11,""end_s"":12.5,""bodypart"":""arms"",""confidence"":0.85}],""broad_category"":""repetitive_behaviors""}",,19.13,591,66,55b5217d8c,2026-11-22T06:24:03.401014+00:00

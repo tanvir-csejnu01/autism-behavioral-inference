@@ -1,0 +1,594 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "generation": {
+    "temperature": 0.0,
+    "fps": 2,
+    "media_resolution": "MEDIA_RESOLUTION_MEDIUM",
+    "response_mime_type": "application/json"
+  },
+  "system_instruction": "You describe observable body movements in short videos for a research study.\nRules:\n- Report only actions you can see. Describe body movements, not meanings.\n- Never state or guess emotions, needs, intentions, diagnoses, or clinical conditions.\n- Give timestamps in seconds.\n- If no listed action is clearly visible, return an empty events list.",
+  "structured_prompt": "Watch the whole clip and list every clearly visible instance of these actions:\narm_flapping, finger_flicking, head_banging, spinning, toe_walking, beating_oneself, rocking_back_and_forth, hand_biting.\nDefinitions (what each action looks like):\n- arm_flapping: both arms or hands move rapidly up and down or back and forth, often with bent elbows.\n- finger_flicking: fingers repeatedly flick, wiggle or tap, often in front of the face or body.\n- head_banging: the head repeatedly hits a surface, an object or the person's own hands.\n- spinning: the whole body turns around on the spot, one or more full turns.\n- toe_walking: walking with the heels lifted, on the balls of the feet or toes.\n- beating_oneself: repeatedly hitting one's own head, face or body with a hand or fist.\n- rocking_back_and_forth: the upper body repeatedly moves forward and backward while sitting or standing.\n- hand_biting: putting the hand, fingers or wrist in the mouth and biting.\nUse other_observable_action only for a clearly visible repetitive or unusual movement not in the list, and describe it.\nFor each event give: label, a one-sentence description of the visible movement (for example,\n\"raises both hands and moves them up and down repeatedly\"), start_s, end_s, the body part involved,\nand your confidence from 0 to 1. Separate repeated bouts of the same action by more than 1 second into separate events.\nAlso give broad_category: the one category among difficulty_social_interaction, lack_of_eye_contact, repetitive_behaviors, sensory_issues, none_observable best supported by visible evidence,\nor none_observable.",
+  "action_labels": [
+    "arm_flapping",
+    "finger_flicking",
+    "head_banging",
+    "spinning",
+    "toe_walking",
+    "beating_oneself",
+    "rocking_back_and_forth",
+    "hand_biting",
+    "other_observable_action"
+  ],
+  "broad_categories": [
+    "difficulty_social_interaction",
+    "lack_of_eye_contact",
+    "repetitive_behaviors",
+    "sensory_issues",
+    "none_observable"
+  ],
+  "response_schema": {
+    "$defs": {
+      "Event": {
+        "properties": {
+          "label": {
+            "enum": [
+              "arm_flapping",
+              "finger_flicking",
+              "head_banging",
+              "spinning",
+              "toe_walking",
+              "beating_oneself",
+              "rocking_back_and_forth",
+              "hand_biting",
+              "other_observable_action"
+            ],
+            "title": "Label",
+            "type": "string"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "start_s": {
+            "title": "Start S",
+            "type": "number"
+          },
+          "end_s": {
+            "title": "End S",
+            "type": "number"
+          },
+          "bodypart": {
+            "title": "Bodypart",
+            "type": "string"
+          },
+          "confidence": {
+            "maximum": 1,
+            "minimum": 0,
+            "title": "Confidence",
+            "type": "number"
+          }
+        },
+        "required": [
+          "label",
+          "description",
+          "start_s",
+          "end_s",
+          "bodypart",
+          "confidence"
+        ],
+        "title": "Event",
+        "type": "object"
+      }
+    },
+    "properties": {
+      "events": {
+        "items": {
+          "$ref": "#/$defs/Event"
+        },
+        "title": "Events",
+        "type": "array"
+      },
+      "broad_category": {
+        "enum": [
+          "difficulty_social_interaction",
+          "lack_of_eye_contact",
+          "repetitive_behaviors",
+          "sensory_issues",
+          "none_observable"
+        ],
+        "title": "Broad Category",
+        "type": "string"
+      }
+    },
+    "required": [
+      "events",
+      "broad_category"
+    ],
+    "title": "StructuredOutput",
+    "type": "object"
+  },
+  "fewshot_wording": {
+    "intro": "Here are labeled example clips. Each example is followed by its correct answer. Use them to recognise the actions, then analyse the new clip in the same way.",
+    "example_title": "Example {i}: {label}",
+    "example_answer": "Correct answer for example {i}: {answer}",
+    "before_test": "Now the new clip to analyse:"
+  },
+  "request_order": [
+    "intro",
+    "for each example: example_title, example video, example_answer",
+    "before_test",
+    "uploaded clip",
+    "structured_prompt"
+  ],
+  "fewshot_examples": [
+    {
+      "video_id": "STIM_0058",
+      "label": "arm_flapping",
+      "youtube_url": "https://www.youtube.com/watch?v=6eS2CBMSZ4E",
+      "start_offset_s": 77.0,
+      "end_offset_s": 79.0,
+      "example_answer": "{\"events\": [{\"label\": \"arm_flapping\", \"description\": \"Both arms or hands move rapidly up and down or back and forth, often with bent elbows.\", \"start_s\": 77.0, \"end_s\": 79.0, \"bodypart\": \"arm\", \"confidence\": 1.0}]}"
+    },
+    {
+      "video_id": "STIM_0433",
+      "label": "beating_oneself",
+      "youtube_url": "https://www.youtube.com/watch?v=N3VYENBWKxo",
+      "start_offset_s": 219.0,
+      "end_offset_s": 220.0,
+      "example_answer": "{\"events\": [{\"label\": \"beating_oneself\", \"description\": \"Repeatedly hitting one's own head, face or body with a hand or fist.\", \"start_s\": 219.0, \"end_s\": 220.0, \"bodypart\": \"hand,head\", \"confidence\": 1.0}]}"
+    },
+    {
+      "video_id": "STIM_0023",
+      "label": "finger_flicking",
+      "youtube_url": "https://www.youtube.com/watch?v=_brSCemI6ZM",
+      "start_offset_s": 23.0,
+      "end_offset_s": 25.0,
+      "example_answer": "{\"events\": [{\"label\": \"finger_flicking\", \"description\": \"Fingers repeatedly flick, wiggle or tap, often in front of the face or body.\", \"start_s\": 23.0, \"end_s\": 25.0, \"bodypart\": \"hand\", \"confidence\": 1.0}]}"
+    },
+    {
+      "video_id": "STIM_0159",
+      "label": "hand_biting",
+      "youtube_url": "https://www.youtube.com/watch?v=_brSCemI6ZM",
+      "start_offset_s": 126.0,
+      "end_offset_s": 128.0,
+      "example_answer": "{\"events\": [{\"label\": \"hand_biting\", \"description\": \"Putting the hand, fingers or wrist in the mouth and biting.\", \"start_s\": 126.0, \"end_s\": 128.0, \"bodypart\": \"hand\", \"confidence\": 1.0}]}"
+    },
+    {
+      "video_id": "STIM_0292",
+      "label": "head_banging",
+      "youtube_url": "https://www.youtube.com/watch?v=Lw-MsQ2k6ZQ",
+      "start_offset_s": 29.0,
+      "end_offset_s": 31.0,
+      "example_answer": "{\"events\": [{\"label\": \"head_banging\", \"description\": \"The head repeatedly hits a surface, an object or the person's own hands.\", \"start_s\": 29.0, \"end_s\": 31.0, \"bodypart\": \"head\", \"confidence\": 1.0}]}"
+    },
+    {
+      "video_id": "STIM_0022",
+      "label": "rocking_back_and_forth",
+      "youtube_url": "https://www.youtube.com/watch?v=_brSCemI6ZM",
+      "start_offset_s": 21.0,
+      "end_offset_s": 24.0,
+      "example_answer": "{\"events\": [{\"label\": \"rocking_back_and_forth\", \"description\": \"The upper body repeatedly moves forward and backward while sitting or standing.\", \"start_s\": 21.0, \"end_s\": 24.0, \"bodypart\": \"body\", \"confidence\": 1.0}]}"
+    },
+    {
+      "video_id": "STIM_0114",
+      "label": "spinning",
+      "youtube_url": "https://www.youtube.com/watch?v=AfEU6jMLpXw",
+      "start_offset_s": 47.0,
+      "end_offset_s": 51.0,
+      "example_answer": "{\"events\": [{\"label\": \"spinning\", \"description\": \"The whole body turns around on the spot, one or more full turns.\", \"start_s\": 47.0, \"end_s\": 51.0, \"bodypart\": \"body\", \"confidence\": 1.0}]}"
+    },
+    {
+      "video_id": "STIM_0348",
+      "label": "toe_walking",
+      "youtube_url": "https://www.youtube.com/watch?v=CvihrzZm1o0",
+      "start_offset_s": 0.0,
+      "end_offset_s": 4.0,
+      "example_answer": "{\"events\": [{\"label\": \"toe_walking\", \"description\": \"Walking with the heels lifted, on the balls of the feet or toes.\", \"start_s\": 0.0, \"end_s\": 4.0, \"bodypart\": \"toe\", \"confidence\": 1.0}]}"
+    }
+  ],
+  "knowledge_base": [
+    {
+      "label": "arm_flapping",
+      "label_definition": "Recurring flapping motions of the arms.",
+      "inference_meaning": "Repetitive arm motor activity.",
+      "reference_ids": "STIM; CDC; NAS; SSBD",
+      "reference_titles": "Zhao et al. (2026), StimASD dataset and associated paper; CDC (2024), Signs and Symptoms of Autism Spectrum Disorder; National Autistic Society, Repeated movements and behaviour (stimming); Rajagopalan, Dhall & Goecke (2013), Self-Stimulatory Behaviours in the Wild for Autism Diagnosis, ICCV Workshops",
+      "reference_urls": "https://github.com/iris-zhaoyx/StimASD; https://www.cdc.gov/autism/signs-symptoms/index.html; https://www.autism.org.uk/advice-and-guidance/about-autism/repeated-movements-and-behaviour-stimming; https://doi.org/10.1109/ICCVW.2013.103",
+      "inference_limitation": "Do not infer diagnosis, intent, emotional state, cause or actual injury from this label alone.",
+      "knowledge_status": "literature_supported_label_level; not video_verified",
+      "possible_communicative_function": "May accompany enjoyment, excitement or self-regulation; not necessarily a request for help.",
+      "communicative_function_reference_url": "https://www.autism.org.uk/advice-and-guidance/about-autism/repeated-movements-and-behaviour-stimming",
+      "communicative_function_status": "General hypothesis only; individual function unverified",
+      "broad_category": "repetitive_behaviors",
+      "support_consideration": "Usually no action is needed if the movement is harmless and not distressing; ask the person or caregiver what helps rather than stopping it.",
+      "support_consideration_reference_url": "https://www.autism.org.uk/advice-and-guidance/about-autism/repeated-movements-and-behaviour-stimming",
+      "support_consideration_status": "literature_supported_label_level; not evaluated; for review by a person"
+    },
+    {
+      "label": "finger_flicking",
+      "label_definition": "Repeated quick finger movements.",
+      "inference_meaning": "Repetitive fine-motor activity.",
+      "reference_ids": "STIM; NHS",
+      "reference_titles": "Zhao et al. (2026), StimASD dataset and associated paper; Leicestershire Partnership NHS Trust, Stimming and autism",
+      "reference_urls": "https://github.com/iris-zhaoyx/StimASD; https://www.leicspart.nhs.uk/autism-space/health-and-lifestyle/stimming/",
+      "inference_limitation": "Do not infer diagnosis, intent, emotional state, cause or actual injury from this label alone.",
+      "knowledge_status": "literature_supported_label_level; not video_verified",
+      "possible_communicative_function": "May provide enjoyable sensory input or help with regulation if functioning as stimming; no specific request can be established.",
+      "communicative_function_reference_url": "https://www.autism.org.uk/advice-and-guidance/about-autism/repeated-movements-and-behaviour-stimming",
+      "communicative_function_status": "General hypothesis only; individual function unverified",
+      "broad_category": "repetitive_behaviors",
+      "support_consideration": "Usually no action is needed if the movement is harmless and not distressing; ask the person or caregiver what helps rather than stopping it.",
+      "support_consideration_reference_url": "https://www.autism.org.uk/advice-and-guidance/about-autism/repeated-movements-and-behaviour-stimming",
+      "support_consideration_status": "literature_supported_label_level; not evaluated; for review by a person"
+    },
+    {
+      "label": "head_banging",
+      "label_definition": "Repeated impact of the head against a surface or object.",
+      "inference_meaning": "Self-directed impact behavior with potential for injury.",
+      "reference_ids": "STIM; NHS; SSBD",
+      "reference_titles": "Zhao et al. (2026), StimASD dataset and associated paper; Leicestershire Partnership NHS Trust, Stimming and autism; Rajagopalan, Dhall & Goecke (2013), Self-Stimulatory Behaviours in the Wild for Autism Diagnosis, ICCV Workshops",
+      "reference_urls": "https://github.com/iris-zhaoyx/StimASD; https://www.leicspart.nhs.uk/autism-space/health-and-lifestyle/stimming/; https://doi.org/10.1109/ICCVW.2013.103",
+      "inference_limitation": "Do not infer diagnosis, intent, emotional state, cause or actual injury from this label alone.",
+      "knowledge_status": "literature_supported_label_level; not video_verified",
+      "possible_communicative_function": "May accompany pain or frustration, or communicate a need for relief, an object, or an end to a demand; check safety and discomfort.",
+      "communicative_function_reference_url": "https://www.autism.org.uk/advice-and-guidance/behaviour/self-injurious-behaviour/all-audiences",
+      "communicative_function_status": "General hypothesis only; individual function unverified",
+      "broad_category": "repetitive_behaviors",
+      "support_consideration": "Check for injury, pain or discomfort and keep the person safe; if the behaviour is frequent or causes harm, discuss it with a qualified professional.",
+      "support_consideration_reference_url": "https://www.autism.org.uk/advice-and-guidance/behaviour/self-injurious-behaviour/all-audiences",
+      "support_consideration_status": "literature_supported_label_level; not evaluated; for review by a person"
+    },
+    {
+      "label": "spinning",
+      "label_definition": "Repeated rotation of the body.",
+      "inference_meaning": "Repetitive rotational motor activity.",
+      "reference_ids": "STIM; CDC; NAS; SSBD",
+      "reference_titles": "Zhao et al. (2026), StimASD dataset and associated paper; CDC (2024), Signs and Symptoms of Autism Spectrum Disorder; National Autistic Society, Repeated movements and behaviour (stimming); Rajagopalan, Dhall & Goecke (2013), Self-Stimulatory Behaviours in the Wild for Autism Diagnosis, ICCV Workshops",
+      "reference_urls": "https://github.com/iris-zhaoyx/StimASD; https://www.cdc.gov/autism/signs-symptoms/index.html; https://www.autism.org.uk/advice-and-guidance/about-autism/repeated-movements-and-behaviour-stimming; https://doi.org/10.1109/ICCVW.2013.103",
+      "inference_limitation": "Do not infer diagnosis, intent, emotional state, cause or actual injury from this label alone.",
+      "knowledge_status": "literature_supported_label_level; not video_verified",
+      "possible_communicative_function": "May provide enjoyable movement or sensory regulation; not necessarily communication.",
+      "communicative_function_reference_url": "https://www.autism.org.uk/advice-and-guidance/about-autism/repeated-movements-and-behaviour-stimming",
+      "communicative_function_status": "General hypothesis only; individual function unverified",
+      "broad_category": "repetitive_behaviors",
+      "support_consideration": "Usually no action is needed if the movement is harmless and not distressing; ask the person or caregiver what helps rather than stopping it.",
+      "support_consideration_reference_url": "https://www.autism.org.uk/advice-and-guidance/about-autism/repeated-movements-and-behaviour-stimming",
+      "support_consideration_status": "literature_supported_label_level; not evaluated; for review by a person"
+    },
+    {
+      "label": "beating_oneself",
+      "label_definition": "Striking one’s own body.",
+      "inference_meaning": "Self-directed striking with potential for injury.",
+      "reference_ids": "STIM",
+      "reference_titles": "Zhao et al. (2026), StimASD dataset and associated paper",
+      "reference_urls": "https://github.com/iris-zhaoyx/StimASD",
+      "inference_limitation": "Do not infer diagnosis, intent, emotional state, cause or actual injury from this label alone.",
+      "knowledge_status": "literature_supported_label_level; not video_verified",
+      "possible_communicative_function": "May accompany discomfort or distress or communicate an unmet need; check safety and clarify needs without assuming intent.",
+      "communicative_function_reference_url": "https://www.autism.org.uk/advice-and-guidance/behaviour/self-injurious-behaviour/all-audiences",
+      "communicative_function_status": "General hypothesis only; individual function unverified",
+      "broad_category": "repetitive_behaviors",
+      "support_consideration": "Check for injury, pain or discomfort and keep the person safe; if the behaviour is frequent or causes harm, discuss it with a qualified professional.",
+      "support_consideration_reference_url": "https://www.autism.org.uk/advice-and-guidance/behaviour/self-injurious-behaviour/all-audiences",
+      "support_consideration_status": "literature_supported_label_level; not evaluated; for review by a person"
+    },
+    {
+      "label": "toe_walking",
+      "label_definition": "Walking with heels raised and weight toward the forefoot.",
+      "inference_meaning": "Toe-walking gait pattern; may occur among repetitive movement patterns.",
+      "reference_ids": "STIM; NHS",
+      "reference_titles": "Zhao et al. (2026), StimASD dataset and associated paper; Leicestershire Partnership NHS Trust, Stimming and autism",
+      "reference_urls": "https://github.com/iris-zhaoyx/StimASD; https://www.leicspart.nhs.uk/autism-space/health-and-lifestyle/stimming/",
+      "inference_limitation": "Do not infer diagnosis, intent, emotional state, cause or actual injury from this label alone.",
+      "knowledge_status": "literature_supported_label_level; not video_verified",
+      "possible_communicative_function": "No specific communicative function established by this label; gait and context require separate assessment.",
+      "communicative_function_reference_url": null,
+      "communicative_function_status": "General hypothesis only; individual function unverified",
+      "broad_category": "repetitive_behaviors",
+      "support_consideration": "Usually no action is needed if the movement is harmless and not distressing; ask the person or caregiver what helps rather than stopping it.",
+      "support_consideration_reference_url": "https://www.autism.org.uk/advice-and-guidance/about-autism/repeated-movements-and-behaviour-stimming",
+      "support_consideration_status": "literature_supported_label_level; not evaluated; for review by a person"
+    },
+    {
+      "label": "hand_biting",
+      "label_definition": "Biting one’s own hand.",
+      "inference_meaning": "Self-directed biting with potential for injury.",
+      "reference_ids": "STIM",
+      "reference_titles": "Zhao et al. (2026), StimASD dataset and associated paper",
+      "reference_urls": "https://github.com/iris-zhaoyx/StimASD",
+      "inference_limitation": "Do not infer diagnosis, intent, emotional state, cause or actual injury from this label alone.",
+      "knowledge_status": "literature_supported_label_level; not video_verified",
+      "possible_communicative_function": "May help regulate excitement or anxiety, or provide sensory input; check for discomfort and injury.",
+      "communicative_function_reference_url": "https://www.autism.org.uk/advice-and-guidance/behaviour/self-injurious-behaviour/all-audiences",
+      "communicative_function_status": "General hypothesis only; individual function unverified",
+      "broad_category": "repetitive_behaviors",
+      "support_consideration": "Check for injury, pain or discomfort and keep the person safe; if the behaviour is frequent or causes harm, discuss it with a qualified professional.",
+      "support_consideration_reference_url": "https://www.autism.org.uk/advice-and-guidance/behaviour/self-injurious-behaviour/all-audiences",
+      "support_consideration_status": "literature_supported_label_level; not evaluated; for review by a person"
+    },
+    {
+      "label": "rocking_back_and_forth",
+      "label_definition": "Recurring forward and backward body movement.",
+      "inference_meaning": "Repetitive body motor activity.",
+      "reference_ids": "STIM; CDC; NAS",
+      "reference_titles": "Zhao et al. (2026), StimASD dataset and associated paper; CDC (2024), Signs and Symptoms of Autism Spectrum Disorder; National Autistic Society, Repeated movements and behaviour (stimming)",
+      "reference_urls": "https://github.com/iris-zhaoyx/StimASD; https://www.cdc.gov/autism/signs-symptoms/index.html; https://www.autism.org.uk/advice-and-guidance/about-autism/repeated-movements-and-behaviour-stimming",
+      "inference_limitation": "Do not infer diagnosis, intent, emotional state, cause or actual injury from this label alone.",
+      "knowledge_status": "literature_supported_label_level; not video_verified",
+      "possible_communicative_function": "May provide comfort, enjoyable movement or regulation during distress.",
+      "communicative_function_reference_url": "https://www.autism.org.uk/advice-and-guidance/about-autism/repeated-movements-and-behaviour-stimming",
+      "communicative_function_status": "General hypothesis only; individual function unverified",
+      "broad_category": "repetitive_behaviors",
+      "support_consideration": "Usually no action is needed if the movement is harmless and not distressing; ask the person or caregiver what helps rather than stopping it.",
+      "support_consideration_reference_url": "https://www.autism.org.uk/advice-and-guidance/about-autism/repeated-movements-and-behaviour-stimming",
+      "support_consideration_status": "literature_supported_label_level; not evaluated; for review by a person"
+    },
+    {
+      "label": "difficulty_social_interaction",
+      "label_definition": "Broad annotation for social interaction differences; specific visible action is not specified.",
+      "inference_meaning": "Possible social communication or interaction difference; requires interaction context.",
+      "reference_ids": "CDC",
+      "reference_titles": "CDC (2024), Signs and Symptoms of Autism Spectrum Disorder",
+      "reference_urls": "https://www.cdc.gov/autism/signs-symptoms/index.html",
+      "inference_limitation": "Broad label alone does not establish a specific observed action. Do not infer diagnosis, intent, emotional state, cause or actual injury from this label alone.",
+      "knowledge_status": "literature_supported_label_level; not video_verified",
+      "possible_communicative_function": "No specific request established; clarify communication preferences and whether support or space is wanted.",
+      "communicative_function_reference_url": "https://www.autism.org.uk/advice-and-guidance/what-is-autism",
+      "communicative_function_status": "General hypothesis only; individual function unverified",
+      "broad_category": "difficulty_social_interaction",
+      "support_consideration": "Needs context beyond a single clip; ask the person or caregiver about communication and sensory preferences.",
+      "support_consideration_reference_url": "https://www.autism.org.uk/advice-and-guidance/what-is-autism",
+      "support_consideration_status": "literature_supported_label_level; not evaluated; for review by a person"
+    },
+    {
+      "label": "repetitive_behaviors",
+      "label_definition": "Broad annotation for recurring actions; exact movement is not specified.",
+      "inference_meaning": "Repetitive activity if recurrence is visible.",
+      "reference_ids": "CDC; NAS",
+      "reference_titles": "CDC (2024), Signs and Symptoms of Autism Spectrum Disorder; National Autistic Society, Repeated movements and behaviour (stimming)",
+      "reference_urls": "https://www.cdc.gov/autism/signs-symptoms/index.html; https://www.autism.org.uk/advice-and-guidance/about-autism/repeated-movements-and-behaviour-stimming",
+      "inference_limitation": "Broad label alone does not establish a specific observed action. Do not infer diagnosis, intent, emotional state, cause or actual injury from this label alone.",
+      "knowledge_status": "literature_supported_label_level; not video_verified",
+      "possible_communicative_function": "May serve enjoyment, sensory input or self-regulation; the specific function depends on the activity and context.",
+      "communicative_function_reference_url": "https://www.autism.org.uk/advice-and-guidance/about-autism/repeated-movements-and-behaviour-stimming",
+      "communicative_function_status": "General hypothesis only; individual function unverified",
+      "broad_category": "repetitive_behaviors",
+      "support_consideration": "Needs context beyond a single clip; ask the person or caregiver about communication and sensory preferences.",
+      "support_consideration_reference_url": "https://www.autism.org.uk/advice-and-guidance/what-is-autism",
+      "support_consideration_status": "literature_supported_label_level; not evaluated; for review by a person"
+    },
+    {
+      "label": "sensory_issues",
+      "label_definition": "Broad annotation for sensory-related differences; exact action or stimulus is not specified.",
+      "inference_meaning": "Possible sensory-related response when supporting context is available.",
+      "reference_ids": "CDC; NHS",
+      "reference_titles": "CDC (2024), Signs and Symptoms of Autism Spectrum Disorder; Leicestershire Partnership NHS Trust, Stimming and autism",
+      "reference_urls": "https://www.cdc.gov/autism/signs-symptoms/index.html; https://www.leicspart.nhs.uk/autism-space/health-and-lifestyle/stimming/",
+      "inference_limitation": "Broad label alone does not establish a specific observed action. Do not infer diagnosis, intent, emotional state, cause or actual injury from this label alone.",
+      "knowledge_status": "literature_supported_label_level; not video_verified",
+      "possible_communicative_function": "May involve seeking or avoiding sensory input; if discomfort is evident, check whether environmental adjustments are wanted.",
+      "communicative_function_reference_url": "https://www.autism.org.uk/advice-and-guidance/about-autism/sensory-processing",
+      "communicative_function_status": "General hypothesis only; individual function unverified",
+      "broad_category": "sensory_issues",
+      "support_consideration": "Needs context beyond a single clip; ask the person or caregiver about communication and sensory preferences.",
+      "support_consideration_reference_url": "https://www.autism.org.uk/advice-and-guidance/what-is-autism",
+      "support_consideration_status": "literature_supported_label_level; not evaluated; for review by a person"
+    },
+    {
+      "label": "lack_of_eye_contact",
+      "label_definition": "Reduced direct gaze toward an interaction partner, when gaze and partner are visible.",
+      "inference_meaning": "Reduced observable direct gaze in an interaction.",
+      "reference_ids": "CDC",
+      "reference_titles": "CDC (2024), Signs and Symptoms of Autism Spectrum Disorder",
+      "reference_urls": "https://www.cdc.gov/autism/signs-symptoms/index.html",
+      "inference_limitation": "Broad label alone does not establish a specific observed action. Do not infer diagnosis, intent, emotional state, cause or actual injury from this label alone.",
+      "knowledge_status": "literature_supported_label_level; not video_verified",
+      "possible_communicative_function": "No specific message established by gaze direction; do not assume disinterest or distress. Ask about communication preferences.",
+      "communicative_function_reference_url": "https://www.autism.org.uk/advice-and-guidance/what-is-autism",
+      "communicative_function_status": "General hypothesis only; individual function unverified",
+      "broad_category": "lack_of_eye_contact",
+      "support_consideration": "Needs context beyond a single clip; ask the person or caregiver about communication and sensory preferences.",
+      "support_consideration_reference_url": "https://www.autism.org.uk/advice-and-guidance/what-is-autism",
+      "support_consideration_status": "literature_supported_label_level; not evaluated; for review by a person"
+    }
+  ],
+  "reliability": {
+    "meta": {
+      "model": "gemini-3.5-flash-lite",
+      "tiou_threshold": 0.5,
+      "n_test_videos": 79,
+      "n_runs": 3,
+      "split": "held-out test (StimASD + SSBD)",
+      "bands": {
+        "higher": "F1 >= 0.50",
+        "limited": "0.25 <= F1 < 0.50",
+        "low": "F1 < 0.25",
+        "too few test events": "fewer than 5 test events"
+      }
+    },
+    "by_mode": {
+      "structured": {
+        "arm_flapping": {
+          "precision": 0.12,
+          "recall": 0.333,
+          "f1": 0.176,
+          "f1_min": 0.167,
+          "f1_max": 0.19,
+          "label_recall_any_time": 0.667,
+          "n_test_events": 12,
+          "n_test_videos": 12,
+          "reliability": "low"
+        },
+        "beating_oneself": {
+          "precision": 0.5,
+          "recall": 0.111,
+          "f1": 0.182,
+          "f1_min": 0.0,
+          "f1_max": 0.286,
+          "label_recall_any_time": 0.167,
+          "n_test_events": 6,
+          "n_test_videos": 6,
+          "reliability": "low"
+        },
+        "finger_flicking": {
+          "precision": 0.067,
+          "recall": 0.033,
+          "f1": 0.044,
+          "f1_min": 0.0,
+          "f1_max": 0.125,
+          "label_recall_any_time": 0.133,
+          "n_test_events": 10,
+          "n_test_videos": 10,
+          "reliability": "low"
+        },
+        "hand_biting": {
+          "precision": 0.5,
+          "recall": 0.2,
+          "f1": 0.286,
+          "f1_min": 0.286,
+          "f1_max": 0.286,
+          "label_recall_any_time": 0.4,
+          "n_test_events": 5,
+          "n_test_videos": 5,
+          "reliability": "limited"
+        },
+        "head_banging": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "f1_min": 0.0,
+          "f1_max": 0.0,
+          "label_recall_any_time": 0.0,
+          "n_test_events": 10,
+          "n_test_videos": 10,
+          "reliability": "low"
+        },
+        "rocking_back_and_forth": {
+          "precision": 0.25,
+          "recall": 0.19,
+          "f1": 0.216,
+          "f1_min": 0.167,
+          "f1_max": 0.286,
+          "label_recall_any_time": 0.238,
+          "n_test_events": 7,
+          "n_test_videos": 7,
+          "reliability": "low"
+        },
+        "spinning": {
+          "precision": 0.129,
+          "recall": 0.121,
+          "f1": 0.125,
+          "f1_min": 0.087,
+          "f1_max": 0.186,
+          "label_recall_any_time": 0.379,
+          "n_test_events": 22,
+          "n_test_videos": 22,
+          "reliability": "low"
+        },
+        "toe_walking": {
+          "precision": 0.579,
+          "recall": 0.524,
+          "f1": 0.55,
+          "f1_min": 0.462,
+          "f1_max": 0.615,
+          "label_recall_any_time": 0.667,
+          "n_test_events": 7,
+          "n_test_videos": 7,
+          "reliability": "higher"
+        }
+      },
+      "fewshot": {
+        "arm_flapping": {
+          "precision": 0.168,
+          "recall": 0.583,
+          "f1": 0.261,
+          "f1_min": 0.226,
+          "f1_max": 0.302,
+          "label_recall_any_time": 0.889,
+          "n_test_events": 12,
+          "n_test_videos": 12,
+          "reliability": "limited"
+        },
+        "beating_oneself": {
+          "precision": 1.0,
+          "recall": 0.167,
+          "f1": 0.286,
+          "f1_min": 0.0,
+          "f1_max": 0.5,
+          "label_recall_any_time": 0.167,
+          "n_test_events": 6,
+          "n_test_videos": 6,
+          "reliability": "limited"
+        },
+        "finger_flicking": {
+          "precision": 0.158,
+          "recall": 0.1,
+          "f1": 0.122,
+          "f1_min": 0.111,
+          "f1_max": 0.133,
+          "label_recall_any_time": 0.2,
+          "n_test_events": 10,
+          "n_test_videos": 10,
+          "reliability": "low"
+        },
+        "hand_biting": {
+          "precision": 0.5,
+          "recall": 0.2,
+          "f1": 0.286,
+          "f1_min": 0.286,
+          "f1_max": 0.286,
+          "label_recall_any_time": 0.4,
+          "n_test_events": 5,
+          "n_test_videos": 5,
+          "reliability": "limited"
+        },
+        "head_banging": {
+          "precision": 0.222,
+          "recall": 0.067,
+          "f1": 0.103,
+          "f1_min": 0.0,
+          "f1_max": 0.154,
+          "label_recall_any_time": 0.1,
+          "n_test_events": 10,
+          "n_test_videos": 10,
+          "reliability": "low"
+        },
+        "rocking_back_and_forth": {
+          "precision": 0.238,
+          "recall": 0.238,
+          "f1": 0.238,
+          "f1_min": 0.133,
+          "f1_max": 0.308,
+          "label_recall_any_time": 0.429,
+          "n_test_events": 7,
+          "n_test_videos": 7,
+          "reliability": "low"
+        },
+        "spinning": {
+          "precision": 0.308,
+          "recall": 0.182,
+          "f1": 0.229,
+          "f1_min": 0.171,
+          "f1_max": 0.303,
+          "label_recall_any_time": 0.379,
+          "n_test_events": 22,
+          "n_test_videos": 22,
+          "reliability": "low"
+        },
+        "toe_walking": {
+          "precision": 0.833,
+          "recall": 0.714,
+          "f1": 0.769,
+          "f1_min": 0.769,
+          "f1_max": 0.769,
+          "label_recall_any_time": 0.714,
+          "n_test_events": 7,
+          "n_test_videos": 7,
+          "reliability": "higher"
+        }
+      }
+    }
+  },
+  "max_clip_seconds": 60,
+  "prompt_fingerprint": "07409c838e"
+}

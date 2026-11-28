@@ -1,0 +1,197 @@
+{
+  "meta": {
+    "model": "gemini-3.5-flash-lite",
+    "tiou_threshold": 0.5,
+    "n_test_videos": 79,
+    "n_runs": 3,
+    "split": "held-out test (StimASD + SSBD)",
+    "bands": {
+      "higher": "F1 >= 0.50",
+      "limited": "0.25 <= F1 < 0.50",
+      "low": "F1 < 0.25",
+      "too few test events": "fewer than 5 test events"
+    }
+  },
+  "by_mode": {
+    "structured": {
+      "arm_flapping": {
+        "precision": 0.12,
+        "recall": 0.333,
+        "f1": 0.176,
+        "f1_min": 0.167,
+        "f1_max": 0.19,
+        "label_recall_any_time": 0.667,
+        "n_test_events": 12,
+        "n_test_videos": 12,
+        "reliability": "low"
+      },
+      "beating_oneself": {
+        "precision": 0.5,
+        "recall": 0.111,
+        "f1": 0.182,
+        "f1_min": 0.0,
+        "f1_max": 0.286,
+        "label_recall_any_time": 0.167,
+        "n_test_events": 6,
+        "n_test_videos": 6,
+        "reliability": "low"
+      },
+      "finger_flicking": {
+        "precision": 0.067,
+        "recall": 0.033,
+        "f1": 0.044,
+        "f1_min": 0.0,
+        "f1_max": 0.125,
+        "label_recall_any_time": 0.133,
+        "n_test_events": 10,
+        "n_test_videos": 10,
+        "reliability": "low"
+      },
+      "hand_biting": {
+        "precision": 0.5,
+        "recall": 0.2,
+        "f1": 0.286,
+        "f1_min": 0.286,
+        "f1_max": 0.286,
+        "label_recall_any_time": 0.4,
+        "n_test_events": 5,
+        "n_test_videos": 5,
+        "reliability": "limited"
+      },
+      "head_banging": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "f1_min": 0.0,
+        "f1_max": 0.0,
+        "label_recall_any_time": 0.0,
+        "n_test_events": 10,
+        "n_test_videos": 10,
+        "reliability": "low"
+      },
+      "rocking_back_and_forth": {
+        "precision": 0.25,
+        "recall": 0.19,
+        "f1": 0.216,
+        "f1_min": 0.167,
+        "f1_max": 0.286,
+        "label_recall_any_time": 0.238,
+        "n_test_events": 7,
+        "n_test_videos": 7,
+        "reliability": "low"
+      },
+      "spinning": {
+        "precision": 0.129,
+        "recall": 0.121,
+        "f1": 0.125,
+        "f1_min": 0.087,
+        "f1_max": 0.186,
+        "label_recall_any_time": 0.379,
+        "n_test_events": 22,
+        "n_test_videos": 22,
+        "reliability": "low"
+      },
+      "toe_walking": {
+        "precision": 0.579,
+        "recall": 0.524,
+        "f1": 0.55,
+        "f1_min": 0.462,
+        "f1_max": 0.615,
+        "label_recall_any_time": 0.667,
+        "n_test_events": 7,
+        "n_test_videos": 7,
+        "reliability": "higher"
+      }
+    },
+    "fewshot": {
+      "arm_flapping": {
+        "precision": 0.168,
+        "recall": 0.583,
+        "f1": 0.261,
+        "f1_min": 0.226,
+        "f1_max": 0.302,
+        "label_recall_any_time": 0.889,
+        "n_test_events": 12,
+        "n_test_videos": 12,
+        "reliability": "limited"
+      },
+      "beating_oneself": {
+        "precision": 1.0,
+        "recall": 0.167,
+        "f1": 0.286,
+        "f1_min": 0.0,
+        "f1_max": 0.5,
+        "label_recall_any_time": 0.167,
+        "n_test_events": 6,
+        "n_test_videos": 6,
+        "reliability": "limited"
+      },
+      "finger_flicking": {
+        "precision": 0.158,
+        "recall": 0.1,
+        "f1": 0.122,
+        "f1_min": 0.111,
+        "f1_max": 0.133,
+        "label_recall_any_time": 0.2,
+        "n_test_events": 10,
+        "n_test_videos": 10,
+        "reliability": "low"
+      },
+      "hand_biting": {
+        "precision": 0.5,
+        "recall": 0.2,
+        "f1": 0.286,
+        "f1_min": 0.286,
+        "f1_max": 0.286,
+        "label_recall_any_time": 0.4,
+        "n_test_events": 5,
+        "n_test_videos": 5,
+        "reliability": "limited"
+      },
+      "head_banging": {
+        "precision": 0.222,
+        "recall": 0.067,
+        "f1": 0.103,
+        "f1_min": 0.0,
+        "f1_max": 0.154,
+        "label_recall_any_time": 0.1,
+        "n_test_events": 10,
+        "n_test_videos": 10,
+        "reliability": "low"
+      },
+      "rocking_back_and_forth": {
+        "precision": 0.238,
+        "recall": 0.238,
+        "f1": 0.238,
+        "f1_min": 0.133,
+        "f1_max": 0.308,
+        "label_recall_any_time": 0.429,
+        "n_test_events": 7,
+        "n_test_videos": 7,
+        "reliability": "low"
+      },
+      "spinning": {
+        "precision": 0.308,
+        "recall": 0.182,
+        "f1": 0.229,
+        "f1_min": 0.171,
+        "f1_max": 0.303,
+        "label_recall_any_time": 0.379,
+        "n_test_events": 22,
+        "n_test_videos": 22,
+        "reliability": "low"
+      },
+      "toe_walking": {
+        "precision": 0.833,
+        "recall": 0.714,
+        "f1": 0.769,
+        "f1_min": 0.769,
+        "f1_max": 0.769,
+        "label_recall_any_time": 0.714,
+        "n_test_events": 7,
+        "n_test_videos": 7,
+        "reliability": "higher"
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+layer,check,problems,out_of,result,note
+schema,videos: required columns present,0,7,pass,
+schema,events: required columns present,0,7,pass,
+uniqueness,video_id unique,0,635,pass,
+uniqueness,event_id unique,0,693,pass,
+uniqueness,overlapping segments of the same YouTube video (possible duplicates),111,551,see note,"overlaps share a split_group, so they stay in one split"
+completeness,events without a video record,0,693,pass,
+completeness,events without usable timing (excluded from scoring),174,693,see note,"{'timestamp_needs_conversion': 152, 'needs_time_review': 22}"
+validity,start < end,0,519,pass,
+validity,"event inside clip (0 <= start, end <= duration + 0.5 s)",1,519,see note,
+validity,labels in the label set,0,693,pass,
+validity,StimASD/SSBD events use the 8 action labels,0,653,pass,
+leakage,source groups in more than one split,0,207,pass,
+leakage,example clips outside the train split,0,16,pass,
+leakage,example clips inside the development subset,0,16,pass,
+leakage,example clips inside the test set,0,16,pass,
+consistency,interview events confirmed (ok_whole_second_precision),0,40,pass,
+availability,test videos no longer on YouTube,5,89,see note,
