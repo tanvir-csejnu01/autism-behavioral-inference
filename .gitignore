@@ -1,0 +1,70 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+# JavaScript and TypeScript
+node_modules/
+dist/
+build/
+
+# Credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*service-account*.json
+*credentials*.json
+
+# Private participant data
+*.mp4
+*.avi
+*.mov
+*.m4a
+*.wav
+*.webm
+transcript_raw.txt
+**/behavior_clips/
+**/Interview file/
+
+# Restricted research data — review before release
+data/raw/
+data/processed/
+data/reference_examples/
+data/knowledge_base/
+results/predictions/
+results/validation/
+results/audit/
+configs/
+app/data/
+notebooks/
+
+# System files
+.DS_Store
+Thumbs.db
+
+
+# Private information and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.mp4
+*.avi
+*.mov
+*.m4a
+*.wav
+behavior_clips/
+Interview file/
+file_manifest.csv
+
+# Generated files
+__pycache__/
+.ipynb_checkpoints/
+node_modules/
+dist/
+.venv/
+.DS_Store

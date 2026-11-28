@@ -1,0 +1,9 @@
+reference,(none),arm_flapping,beating_oneself,finger_flicking,hand_biting,head_banging,other_observable_action,rocking_back_and_forth,spinning,toe_walking
+arm_flapping,1,32,0,0,0,0,0,3,0,0
+beating_oneself,13,0,3,1,0,1,0,0,0,0
+finger_flicking,2,22,0,6,0,0,0,0,0,0
+hand_biting,4,3,0,0,6,0,0,2,0,0
+head_banging,11,3,0,0,0,3,4,6,0,3
+rocking_back_and_forth,0,8,0,0,0,4,0,9,0,0
+spinning,14,25,0,2,0,0,0,0,25,0
+toe_walking,5,1,0,0,0,0,0,0,0,15

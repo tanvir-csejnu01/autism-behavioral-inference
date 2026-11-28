@@ -1,0 +1,52 @@
+# Behavioral Inference and Review System for Autistic Individuals
+
+## Research Overview
+
+This project investigates timestamped action identification
+in autism video clips using structured prompting and
+knowledge-augmented multimodal learning with Gemini.
+
+## Objectives
+
+1. Curate and integrate annotated autism video datasets.
+2. Compare general, structured, and multimodal few-shot prompting.
+3. Develop a knowledge-augmented behavioral inference
+   and human review application.
+
+## Dataset
+
+| Source | Video records | Annotated events |
+|---|---:|---:|
+| StimASD | 520 | 520 |
+| SSBD | 75 | 133 |
+| Interview clips | 40 | 40 |
+| Total | 635 | 693 |
+
+## Repository Structure
+
+- `data/` - Dataset and behavioral reference knowledge
+- `notebooks/` - Data preparation and experimental notebooks
+- `results/` - Predictions, evaluation and validation
+- `configs/` - Model and application configurations
+- `app/` - Google AI Studio application source code
+- `docs/` - Research and dataset documentation
+- `reports/` - Project reports and presentations
+
+## Research Methodology
+
+- Dataset integration and quality assessment
+- Source-grouped dataset splitting
+- General zero-shot prompting
+- Structured zero-shot prompting
+- Multimodal few-shot prompting
+- Temporal action evaluation
+- Knowledge-augmented behavioral inference
+- Human review
+
+## Ethical Considerations
+
+This system is a research prototype, not a clinical
+diagnostic tool. Possible behavioral meanings require
+individual context and human verification.
+
+Private participant data are not intended for public release.

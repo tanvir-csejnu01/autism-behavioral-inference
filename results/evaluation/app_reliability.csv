@@ -1,0 +1,17 @@
+mode,label,precision,recall,f1,f1_min,f1_max,label_recall_any_time,n_test_events,n_test_videos,reliability
+fewshot,arm_flapping,0.168,0.583,0.261,0.226,0.302,0.889,12,12,limited
+fewshot,beating_oneself,1.0,0.167,0.286,0.0,0.5,0.167,6,6,limited
+fewshot,finger_flicking,0.158,0.1,0.122,0.111,0.133,0.2,10,10,low
+fewshot,hand_biting,0.5,0.2,0.286,0.286,0.286,0.4,5,5,limited
+fewshot,head_banging,0.222,0.067,0.103,0.0,0.154,0.1,10,10,low
+fewshot,rocking_back_and_forth,0.238,0.238,0.238,0.133,0.308,0.429,7,7,low
+fewshot,spinning,0.308,0.182,0.229,0.171,0.303,0.379,22,22,low
+fewshot,toe_walking,0.833,0.714,0.769,0.769,0.769,0.714,7,7,higher
+structured,arm_flapping,0.12,0.333,0.176,0.167,0.19,0.667,12,12,low
+structured,beating_oneself,0.5,0.111,0.182,0.0,0.286,0.167,6,6,low
+structured,finger_flicking,0.067,0.033,0.044,0.0,0.125,0.133,10,10,low
+structured,hand_biting,0.5,0.2,0.286,0.286,0.286,0.4,5,5,limited
+structured,head_banging,0.0,0.0,0.0,0.0,0.0,0.0,10,10,low
+structured,rocking_back_and_forth,0.25,0.19,0.216,0.167,0.286,0.238,7,7,low
+structured,spinning,0.129,0.121,0.125,0.087,0.186,0.379,22,22,low
+structured,toe_walking,0.579,0.524,0.55,0.462,0.615,0.667,7,7,higher
