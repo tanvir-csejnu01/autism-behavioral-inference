@@ -2,9 +2,7 @@
 
 ## Research Overview
 
-This project investigates timestamped action identification
-in autism video clips using structured prompting and
-knowledge-augmented multimodal learning with Gemini.
+The objectives were to test the feasibility of the application; integrate and assess three annotated data sources; compare prompting methods under controlled conditions; and develop a web application for reviewing actions and associated literature-based information. In other words, this project investigates timestamped action identification in autism video clips using structured prompting and knowledge-augmented multimodal learning with Gemini.
 
 ## Objectives
 
