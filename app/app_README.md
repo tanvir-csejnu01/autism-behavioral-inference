@@ -1,4 +1,4 @@
-# ASD Behavior Clip Reviewer — application
+# ASD Behavioral Inference Analysis- a pilot project
 
 Research prototype that applies the configuration evaluated in this project to new video clips. It identifies observable stimming actions with timestamps using Gemini, adds literature-based context from a knowledge base, shows how reliable each action was in held-out testing, and lets people review and give feedback on the results.
 
