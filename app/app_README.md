@@ -13,7 +13,7 @@ Research prototype that applies the configuration evaluated in this project to n
 | **Live app** | Google AI Studio share link — *provided with the course submission* (`<AI Studio share link>`) |
 | **Requires** | A Google account (the link opens the app in Google AI Studio) |
 | **Source code** | This folder |
-| **Experiment notebook** | [`../notebook/gemini_stimming_experiment_final.ipynb`] which follows `..\notebook\pilot_experiment.ipnyb`(../notebook/gemini_stimming_experiment.ipynb) |
+| **Experiment notebook** | [`../notebook/gemini_stimming_experiment_final.ipynb`] which follows `..\notebook\pilot_experiment.ipnyb`|
 
 ### Why the app is shared through Google AI Studio and not deployed to Google Cloud
 
