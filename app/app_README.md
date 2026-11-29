@@ -12,7 +12,7 @@ There are two ways to open the app. Both run the same code and the same analysis
 
 | | 1. Live app (recommended) | 2. Google AI Studio share link |
 |---|---|---|
-| **Link** | `<live URL>` | `<AI Studio share link>` |
+| **Link** | `[<live URL>](https://autism-inference.ai.studio)` | `[<AI Studio share link>](https://ai.studio/apps/8f49c1ce-857c-4d11-9c99-963788db7bfa)`)` |
 | **What it is** | A **remixed copy** of the app, published as a website on Google Cloud Run through the AI Studio Starter Tier | The **original app** in Google AI Studio, opened through AI Studio's share function |
 | **How it runs** | Stand-alone website; works in any browser | Opens inside Google AI Studio |
 | **Requires** | A Google account for analysis, saving reviews and feedback | A Google account to open AI Studio |
@@ -21,7 +21,7 @@ There are two ways to open the app. Both run the same code and the same analysis
 | | |
 |---|---|
 | **Source code** | This folder |
-| **Experiment notebook** | [`../notebook/gemini_stimming_experiment.ipynb`](../notebook/gemini_stimming_experiment.ipynb) |
+| **Experiment notebook** | [`../notebook/gemini_stimming_experiment_final.ipynb`](../notebook/gemini_stimming_experiment_final.ipynb) which follows which follows `..\notebook\pilot_experiment.ipnyb`|
 
 ### Why there are two versions
 
