@@ -111,4 +111,4 @@ Submitted version: release **v1.0** — `gemini-3.5-flash-lite`, prompt fingerpr
 Live app (remixed copy, Starter Tier) and original app (AI Studio share link) correspond to this version.
 
 ## Note: 
-the source codes are published in this repository. If you need the code for learning, please send me an email to (`tahammad.cseua2026@gmail.com`)
+The source codes are not published in this repository. If you need the code for learning, please send me an email to (`tahammad.cseua2026@gmail.com`)
