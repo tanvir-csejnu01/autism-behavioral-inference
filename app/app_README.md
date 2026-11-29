@@ -10,7 +10,7 @@ Research prototype that applies the configuration evaluated in this project to n
 
 | | |
 |---|---|
-| **Live app** | Google AI Studio share link — *provided with the course submission* (`[<AI Studio share link>](https://ai.studio/apps/8f49c1ce-857c-4d11-9c99-963788db7bfa)`) |
+| **Live app** | Google AI Studio share link — *provided with the course submission* (`[https://ai.studio/apps/8f49c1ce-857c-4d11-9c99-963788db7bfa](https://ai.studio/apps/8f49c1ce-857c-4d11-9c99-963788db7bfa)`) |
 | **Requires** | A Google account (the link opens the app in Google AI Studio) |
 | **Source code** | This folder |
 | **Experiment notebook** | [`../notebook/gemini_stimming_experiment_final.ipynb`] which follows `..\notebook\pilot_experiment.ipnyb`|
