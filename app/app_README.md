@@ -6,23 +6,30 @@ Research prototype that applies the configuration evaluated in this project to n
 
 ---
 
-## Live access
+## How to access the app
+
+There are two ways to open the app. Both run the same code and the same analysis configuration (prompt fingerprint `07409c838e`).
+
+| | 1. Live app (recommended) | 2. Google AI Studio share link |
+|---|---|---|
+| **Link** | `<live URL>` | `<AI Studio share link>` |
+| **What it is** | A **remixed copy** of the app, published as a website on Google Cloud Run through the AI Studio Starter Tier | The **original app** in Google AI Studio, opened through AI Studio's share function |
+| **How it runs** | Stand-alone website; works in any browser | Opens inside Google AI Studio |
+| **Requires** | A Google account for analysis, saving reviews and feedback | A Google account to open AI Studio |
+| **Use it for** | Normal use and grading | Backup if the live app is unavailable |
 
 | | |
 |---|---|
-| **Live app** | Google AI Studio share link — *provided with the course submission* (`[https://ai.studio/apps/8f49c1ce-857c-4d11-9c99-963788db7bfa](https://ai.studio/apps/8f49c1ce-857c-4d11-9c99-963788db7bfa)`) |
-| **Requires** | A Google account (the link opens the app in Google AI Studio) |
 | **Source code** | This folder |
-| **Experiment notebook** | [`../notebook/gemini_stimming_experiment_final.ipynb`] which follows `..\notebook\pilot_experiment.ipnyb`|
+| **Experiment notebook** | [`../notebook/gemini_stimming_experiment.ipynb`](../notebook/gemini_stimming_experiment.ipynb) |
 
-### Why the app is shared through Google AI Studio and not deployed to Google Cloud
+### Why there are two versions
 
-Google AI Studio can publish apps to Google Cloud Run. Two routes exist:
+The original app is linked to the Google Cloud project that holds the project's Gemini API key. Publishing it from that project would have required a billing account. The project used **free resources only** (Gemini API free tier, no paid billing), so the app was **remixed** (copied) in Google AI Studio and the copy was published on the free **Starter Tier**. The original remains available through the share link as a backup.
 
-1. **Starter Tier** (free, up to two apps, no billing account) — this option was **not offered for the project account** at the time of submission. Google decides eligibility, and it cannot be changed by support.
-2. **Standard deployment** — requires a Google Cloud project **with a billing account**. Activating the Google Cloud free trial requires a payment method, and for the available payment method Google also required a **one-time prepayment**.
+Analysis results are identical in design for both versions: same model, prompt, examples, knowledge base and reliability data. Saved reviews and feedback are stored in the Firebase project of the version used, so if the two versions use different Firebase projects, their saved data is kept separately.
 
-The project was carried out using **free resources only** (Gemini API free tier, no paid billing). The app is therefore shared through **Google AI Studio's share function**, which runs the same project, configuration and code without a Cloud deployment. Anyone with a Google Cloud billing account can deploy this code unchanged with AI Studio's **Publish** button or on any Node.js host (see *Run locally*).
+Anyone with their own Google Cloud project can deploy this code with AI Studio's **Publish** button or on any Node.js host (see *Run locally*).
 
 ---
 
@@ -101,3 +108,4 @@ Each analysis is one Gemini request with 9 videos; on the free tier, requests co
 ## Version
 
 Submitted version: release **v1.0** — `gemini-3.5-flash-lite`, prompt fingerprint `07409c838e`, November 2026.
+Live app (remixed copy, Starter Tier) and original app (AI Studio share link) correspond to this version.
