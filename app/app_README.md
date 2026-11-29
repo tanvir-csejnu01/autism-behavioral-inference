@@ -48,7 +48,7 @@ Anyone with their own Google Cloud project can deploy this code with AI Studio's
 
 ---
 
-## Configuration (single source of truth)
+## Configuration
 
 All analysis settings are read from two files; nothing is hard-coded elsewhere.
 
@@ -109,3 +109,6 @@ Each analysis is one Gemini request with 9 videos; on the free tier, requests co
 
 Submitted version: release **v1.0** — `gemini-3.5-flash-lite`, prompt fingerprint `07409c838e`, November 2026.
 Live app (remixed copy, Starter Tier) and original app (AI Studio share link) correspond to this version.
+
+## Note: 
+the source codes are published in this repository. If you need the code for learning, please send me an email to (`tahammad.cseua2026@gmail.com`)
