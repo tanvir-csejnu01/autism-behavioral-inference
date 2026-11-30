@@ -114,7 +114,7 @@ The following diagram illustrates the overall application workflow, including us
 </p>
 
 <p align="center">
-  <em>Figure 1. Overall architecture of the behavioral inference and review system.</em>
+  <em>Figure 1. Overall architecture of the behavioral inference and review system (revised by ChatGPT).</em>
 </p>
 
 ## Behavioral Inference Framework
