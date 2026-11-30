@@ -8,7 +8,7 @@
 **Course:** CS551 – Automated Data Science  
 **Institution:** The University of Alabama
 
-**Live Application:** https://autism-inference.ai.studio
+**Live Application:** https://autism-inference.ai.studio (temporary for 90 days, then it will be transferred to anothe domain)
 
 ## Research Overview
 
