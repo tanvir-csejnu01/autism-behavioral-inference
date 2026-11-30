@@ -8,8 +8,6 @@
 **Course:** CS551 – Automated Data Science  
 **Institution:** The University of Alabama
 
-**Live Application:** https://autism-inference.ai.studio (temporary for 90 days, then it will be transferred to anothe domain)
-
 ## Research Overview
 
 This project investigates timestamped action identification in autism video clips using structured prompting and knowledge-augmented multimodal learning with Gemini.
@@ -143,7 +141,7 @@ The quantitative evaluation focuses on action labels and timestamps at Level 1. 
 
 The application was developed using Google AI Studio and the Gemini API.
 
-**Application URL:** https://autism-inference.ai.studio
+**Live Application:** https://autism-inference.ai.studio (temporary for 90 days, then it will be transferred to anothe domain)
 
 Main application features:
 
