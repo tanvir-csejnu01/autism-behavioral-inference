@@ -22,7 +22,7 @@ The objectives were to test the feasibility of the application; integrate and as
 
 ## Repository Structure
 
-- `data/` - Dataset and behavioral reference knowledge
+- `data/` - Dataset and behavioral reference knowledge (detailed dataset description is included in `Data_README.md` and `Dataset_Documentation_v2.md`
 - `notebooks/` - Data preparation and experimental notebooks
 - `results/` - Predictions, evaluation and validation
 - `configs/` - Model and application configurations
