@@ -1,13 +1,6 @@
 
 # Behavioral Inference and Review System for Autistic Individuals
 
-## Project Information
-
-**Research Title:** Generating Timestamped Action Descriptions in Autism Video Clips Using Structured Prompting
-
-**Course:** CS551 – Automated Data Science  
-**Institution:** The University of Alabama
-
 ## Research Overview
 
 This project investigates timestamped action identification in autism video clips using structured prompting and knowledge-augmented multimodal learning with Gemini.
