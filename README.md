@@ -42,8 +42,8 @@ The objectives were to test the feasibility of the application; integrate and as
 - Human review
 
 ## Overall Application Architecture
-
-![Overall Application Architecture](docs/figures/overall_application_architecture.svg)
+This architectural diagram shows the overall use-case of the application. 
+![Overall Application Architecture](docs/figures/download.svg)
 
 ## Ethical Considerations
 
