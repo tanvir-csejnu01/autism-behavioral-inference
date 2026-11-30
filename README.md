@@ -41,6 +41,10 @@ The objectives were to test the feasibility of the application; integrate and as
 - Knowledge-augmented behavioral inference
 - Human review
 
+## Overall Application Architecture
+
+![Overall Application Architecture](docs/figures/overall_application_architecture.svg)
+
 ## Ethical Considerations
 
 This system is a research prototype, not a clinical
