@@ -1,0 +1,13 @@
+check,result
+video_rows,635
+video_ids_unique,True
+event_rows,693
+event_ids_unique,True
+orphan_event_video_ids,0
+interview_selected_rows,40
+interview_category_labels_present,40
+interview_candidate_times_within_duration,33
+interview_video_time_confirmed,0
+published_intervals_pass_automated_checks,478
+published_intervals_flagged,175
+group_split_conflicts,0
