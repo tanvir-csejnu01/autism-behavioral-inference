@@ -51,8 +51,7 @@ The number of events exceeds the number of video records because SSBD includes m
 ## 4. Unified dataset design
 
 ```text
-autism_dataset_updated/
-├── data/
+├── data/raw
 │   ├── videos.csv
 │   ├── behavior_events.csv
 │   ├── label_mapping.csv
@@ -62,14 +61,13 @@ autism_dataset_updated/
 │   ├── timestamp_review_queue.csv
 │   ├── cross_dataset_overlap.csv
 │   ├── video_access_manifest.csv
-│   ├── interview_path_check.csv
 │   ├── development_provisional_reference_events.csv
 │   ├── test_provisional_reference_events.csv
 │   └── quality_report.json
 ├── scripts/
 │   ├── 01_validate_dataset.py
 │   └── 02_export_references.py
-└── README.md
+└── Data_README.md
 ```
 
 `video_id` links `videos.csv` and `behavior_events.csv`. One video can have several events.
